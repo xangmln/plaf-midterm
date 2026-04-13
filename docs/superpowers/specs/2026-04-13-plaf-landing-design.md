@@ -16,6 +16,7 @@ PLAF 랜딩 페이지는 `리크루팅 전환`이 1순위이고, 동시에 `브�
 2. 홈은 브랜딩과 동아리 소개에 집중하고, 세부 정보는 별도 페이지로 분리한다.
 3. 프로젝트 페이지는 결과물 아카이브처럼 보이게 한다.
 4. 리크루트 페이지는 지원 결정을 돕는 정보 페이지로 동작한다.
+5. 추후 활동 보고서, 회고, 아카이브성 콘텐츠가 추가되어도 기존 구조를 크게 깨지 않고 확장 가능해야 한다.
 
 ## Visual Direction
 
@@ -60,6 +61,29 @@ PLAF 랜딩 페이지는 `리크루팅 전환`이 1순위이고, 동시에 `브�
 - 화면 하단 기준으로 고정된 인상을 유지
 - 실제 구현에서는 모바일에서 본문을 가리지 않도록 안전영역을 고려
 - 내용은 최소화하고, 검은 배경과 흰 텍스트를 유지
+
+## Extensibility Principle
+
+초기 범위는 랜딩 페이지지만, 이후 `보고서`, `활동 기록`, `성과 아카이브` 같은 콘텐츠를 붙일 수 있도록 컴포넌트와 데이터 경계를 미리 나눈다.
+
+핵심 원칙:
+
+- 페이지 전용 하드코딩보다 `재사용 가능한 섹션 컴포넌트`를 우선한다.
+- 텍스트/이미지/링크를 컴포넌트 내부에 직접 박아 넣지 않고 로컬 데이터에서 주입한다.
+- 지금 당장 `report` 라우트를 만들지는 않지만, 이후 같은 디자인 시스템으로 붙일 수 있게 한다.
+- Home / Projects / Recruit가 각각 완전히 다른 구현체가 아니라, 공통 레이아웃 위에서 조합되는 구조여야 한다.
+
+예상 재사용 단위:
+
+- `Header`
+- `Footer`
+- `SectionShell`
+- `HeroStatement`
+- `RoadmapFlow`
+- `ArchiveGrid`
+- `ContentModal`
+- `InfoList`
+- `SponsorLink`
 
 ## Route Design
 
@@ -137,6 +161,7 @@ PLAF 랜딩 페이지는 `리크루팅 전환`이 1순위이고, 동시에 `브�
   - 한 줄 소개
 - 박스 카드보다 “포스터 + 캡션”에 가깝게 배치
 - hover 시 미세한 확대, 밝기 상승, 네온 라인 정도만 허용
+- 추후 `프로젝트`, `활동 보고서`, `회고 글` 같은 아카이브 콘텐츠도 같은 그리드 시스템을 재사용할 수 있게 한다
 
 #### Section 4. Project Detail Modal
 
@@ -213,10 +238,30 @@ PLAF 랜딩 페이지는 `리크루팅 전환`이 1순위이고, 동시에 `브�
   - navigation items
   - home roadmap steps
   - culture messages
+  - archive category list
   - project cohort list
   - project list
   - recruit info
   - sponsor info
+
+추후 확장을 고려한 콘텐츠 타입 예시:
+
+- `project`
+  - title
+  - summary
+  - thumbnail
+  - members
+  - description
+  - cohort
+- `report`
+  - title
+  - summary
+  - thumbnail
+  - publishedAt
+  - tags
+  - body or externalLink
+
+즉, 초기에는 `project`만 쓰더라도 데이터 구조는 “이미지 중심 아카이브 아이템” 단위로 설계하는 편이 좋다.
 
 향후 배포를 고려해 데이터는 컴포넌트에 하드코딩하지 않고, 별도 로컬 데이터 파일에서 주입하는 구조가 적합하다.
 
@@ -226,6 +271,8 @@ PLAF 랜딩 페이지는 `리크루팅 전환`이 1순위이고, 동시에 `브�
 - 백엔드, 인증, CMS, 데이터베이스 연결 없음
 - 정적 사이트처럼 구현하되 추후 배포 가능한 구조로 설계
 - 이후 필요 시 Supabase 또는 CMS를 붙일 수 있도록 데이터 경계만 분리
+- 라우팅과 컴포넌트 구조는 향후 `reports` 같은 신규 페이지를 추가해도 무리 없게 유지
+- UI 토큰(색, 여백, 라인, 글로우, 모션 규칙)은 공통화해서 새 콘텐츠 타입에도 그대로 재사용 가능해야 함
 
 ## Accessibility and UX Rules
 
