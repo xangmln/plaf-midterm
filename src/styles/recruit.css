@@ -1,0 +1,46 @@
+.recruit-hero {
+  margin-top: 2rem;
+}
+
+.recruit-hero__status {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(250, 235, 146, 0.36);
+  color: var(--color-lime);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.recruit-layout {
+  margin-top: 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.info-list__title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.info-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.recruit-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3rem;
+  padding: 0.95rem 1.4rem;
+  border: 1px solid rgba(255, 95, 207, 0.4);
+  border-radius: 999px;
+  box-shadow: 0 0 24px rgba(255, 95, 207, 0.14);
+}
