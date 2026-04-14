@@ -2,8 +2,8 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <span>PLAF</span>
-        <span>AI Agent University Development Club</span>
+        <p className="site-footer__brand">PLAF</p>
+        <p className="site-footer__copy">AI Agent University Development Club</p>
       </div>
     </footer>
   );

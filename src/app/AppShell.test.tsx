@@ -1,8 +1,14 @@
+import { act } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { render, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import AppShell from './AppShell';
 
 describe('AppShell', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('keeps the header and footer visible around route content', () => {
     render(
       <MemoryRouter initialEntries={['/recruit']}>
@@ -17,5 +23,29 @@ describe('AppShell', () => {
     expect(screen.getByRole('banner')).toHaveClass('site-header');
     expect(screen.getByRole('contentinfo')).toHaveClass('site-footer');
     expect(screen.getByText('recruit page')).toBeInTheDocument();
+  });
+
+  it('reveals the header after the home hero intro timing', () => {
+    vi.useFakeTimers();
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<section>home page</section>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const header = screen.getByRole('banner');
+
+    expect(header).toHaveClass('site-header--hidden');
+
+    act(() => {
+      vi.advanceTimersByTime(2800);
+    });
+
+    expect(header).not.toHaveClass('site-header--hidden');
   });
 });

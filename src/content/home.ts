@@ -1,8 +1,5 @@
 export const heroContent = {
-  eyebrow: 'PLAF',
-  title: 'AI Agent Builders in Orbit',
-  description:
-    'AI agent를 활용해 배우고 만들고 완성하는 대학교 개발 동아리.',
+  title: 'PLAF',
 };
 
 export const roadmapSteps = [

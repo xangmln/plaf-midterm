@@ -42,7 +42,11 @@ export default function HomePage() {
       </RevealBlock>
 
       <RevealBlock>
-        <SectionShell eyebrow="Sponsor" title="후원사">
+        <SectionShell
+          eyebrow="Sponsor"
+          title="후원사"
+          className="section-shell--sponsor"
+        >
           <SponsorLink {...sponsor} />
         </SectionShell>
       </RevealBlock>
