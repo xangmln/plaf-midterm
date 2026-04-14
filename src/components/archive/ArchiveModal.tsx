@@ -41,13 +41,18 @@ export default function ArchiveModal({ item, onClose }: ArchiveModalProps) {
           onClick={onClose}
           aria-label="프로젝트 상세 닫기"
         >
-          Close
+          닫기
         </button>
-        <img src={item.thumbnail} alt="" className="archive-modal__image" />
-        <h2 id="archive-modal-title">{item.title}</h2>
-        <p>{item.summary}</p>
-        <p>{item.members.join(', ')}</p>
-        <p>{item.description}</p>
+        <div className="archive-modal__hero">
+          <img src={item.thumbnail} alt="" className="archive-modal__image" />
+          <div className="archive-modal__copy">
+            <p className="archive-modal__eyebrow">{item.cohort} 프로젝트</p>
+            <h2 id="archive-modal-title">{item.title}</h2>
+            <p className="archive-modal__summary">{item.summary}</p>
+            <p className="archive-modal__members">{item.members.join(', ')}</p>
+          </div>
+        </div>
+        <p className="archive-modal__description">{item.description}</p>
       </div>
     </div>
   );
