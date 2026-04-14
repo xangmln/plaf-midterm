@@ -1,18 +1,17 @@
 import { createBrowserRouter } from 'react-router-dom';
 import AppShell from './AppShell';
-
-function Placeholder({ label }: { label: string }) {
-  return <div>{label}</div>;
-}
+import HomePage from '../pages/HomePage';
+import ProjectsPage from '../pages/ProjectsPage';
+import RecruitPage from '../pages/RecruitPage';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppShell />,
     children: [
-      { index: true, element: <Placeholder label="home screen" /> },
-      { path: 'projects', element: <Placeholder label="projects screen" /> },
-      { path: 'recruit', element: <Placeholder label="recruit screen" /> },
+      { index: true, element: <HomePage /> },
+      { path: 'projects', element: <ProjectsPage /> },
+      { path: 'recruit', element: <RecruitPage /> },
     ],
   },
 ]);

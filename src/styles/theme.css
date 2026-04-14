@@ -1,0 +1,15 @@
+:root {
+  --color-bg: #000000;
+  --color-text: #f7f8fb;
+  --color-muted: rgba(247, 248, 251, 0.68);
+  --color-line: rgba(247, 248, 251, 0.12);
+  --color-violet: #9929ea;
+  --color-pink: #ff5fcf;
+  --color-lime: #faeb92;
+  --space-gutter: clamp(1.25rem, 3vw, 3rem);
+  --header-height: 5.25rem;
+  --footer-height: 4rem;
+  --content-width: min(1200px, calc(100vw - (var(--space-gutter) * 2)));
+  --transition-fast: 180ms ease;
+  --transition-slow: 360ms ease;
+}
