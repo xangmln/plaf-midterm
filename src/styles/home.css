@@ -379,16 +379,27 @@
 }
 
 @media (max-width: 900px) {
+  .hero-section__intro {
+    padding-inline: 1rem;
+  }
+
   .hero-section__wordmark {
     gap: 0;
+    font-size: clamp(4.3rem, 18vw, 6.4rem);
   }
 
   .hero-section__letters {
+    min-width: 1.72em;
     padding-inline: 0.08em 0.06em;
   }
 
   .hero-section__letters--trail {
     margin-left: -0.24rem;
+  }
+
+  .hero-section__planet-wrap {
+    width: clamp(5.6rem, 24vw, 8.4rem);
+    margin-inline: clamp(-0.56rem, -2vw, -0.22rem);
   }
 
   .roadmap-flow__item {
@@ -397,5 +408,30 @@
 
   .sponsor-link {
     gap: 0.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-section__intro {
+    padding-inline: 0.75rem;
+  }
+
+  .hero-section__wordmark {
+    font-size: clamp(3.5rem, 17vw, 4.4rem);
+    letter-spacing: -0.04em;
+  }
+
+  .hero-section__letters {
+    min-width: 1.56em;
+    padding: 0.06em 0.04em 0.12em;
+  }
+
+  .hero-section__letters--trail {
+    margin-left: -0.18rem;
+  }
+
+  .hero-section__planet-wrap {
+    width: clamp(4.8rem, 22vw, 5.8rem);
+    margin-inline: clamp(-0.5rem, -1.2vw, -0.18rem);
   }
 }
