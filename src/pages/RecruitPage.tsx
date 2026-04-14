@@ -14,9 +14,9 @@ export default function RecruitPage() {
         <strong className="recruit-hero__status">{recruitContent.status}</strong>
       </div>
       <div className="recruit-layout">
-        <InfoList title="Who We’re Looking For" items={recruitContent.audiences} />
-        <InfoList title="Process" items={recruitContent.process} />
-        <InfoList title="Schedule" items={recruitContent.schedule} />
+        <InfoList title="모집 대상" items={recruitContent.audiences} />
+        <InfoList title="지원 절차" items={recruitContent.process} />
+        <InfoList title="모집 일정" items={recruitContent.schedule} />
       </div>
       <a
         href={recruitContent.contact.href}
