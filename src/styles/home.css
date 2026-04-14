@@ -1,0 +1,155 @@
+.hero-section {
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+}
+
+.hero-section__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+}
+
+.hero-section__title {
+  margin: 0;
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+
+.hero-section__description {
+  max-width: 32rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.hero-section__planet-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 28rem;
+}
+
+.hero-section__orbit {
+  position: absolute;
+  width: min(28rem, 70vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(247, 248, 251, 0.14);
+  border-radius: 50%;
+  transform: rotate(18deg);
+}
+
+.hero-section__planet {
+  width: min(20rem, 55vw);
+  filter:
+    drop-shadow(0 0 18px rgba(153, 41, 234, 0.48))
+    drop-shadow(0 0 44px rgba(255, 95, 207, 0.24));
+  animation: hero-pulse 4.8s ease-in-out infinite;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.roadmap-flow {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.roadmap-flow__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.roadmap-flow__index {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 235, 146, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-lime);
+}
+
+.roadmap-flow__item h3,
+.culture-strip__statement,
+.sponsor-link__name {
+  margin: 0;
+}
+
+.roadmap-flow__item p {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.culture-strip {
+  display: grid;
+  gap: 1rem;
+}
+
+.culture-strip__statement {
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.sponsor-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.sponsor-link__symbol {
+  width: 7rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.sponsor-link__name {
+  font-size: 1.2rem;
+}
+
+@keyframes hero-pulse {
+  0%,
+  100% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section__planet,
+  .reveal-block {
+    animation: none;
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-section__grid {
+    grid-template-columns: 1fr;
+  }
+}
