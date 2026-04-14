@@ -10,6 +10,15 @@
   flex-wrap: wrap;
 }
 
+.archive-filter__single {
+  margin: 0;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid rgba(153, 41, 234, 0.38);
+  border-radius: 999px;
+  color: var(--color-text);
+  letter-spacing: 0.08em;
+}
+
 .archive-filter__button {
   border: 1px solid var(--color-line);
   background: transparent;
@@ -29,6 +38,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem 1.25rem;
   width: 100%;
+}
+
+.archive-grid--single {
+  grid-template-columns: minmax(0, 25rem);
+  justify-content: center;
 }
 
 .archive-tile {
@@ -106,5 +120,9 @@
 @media (max-width: 900px) {
   .archive-grid {
     grid-template-columns: 1fr;
+  }
+
+  .archive-grid--single {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

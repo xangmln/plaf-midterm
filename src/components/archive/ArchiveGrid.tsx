@@ -16,24 +16,30 @@ export default function ArchiveGrid({
   cohorts,
 }: ArchiveGridProps) {
   const visibleItems = items.filter((item) => item.cohort === activeCohort);
+  const hasSingleCohort = cohorts.length === 1;
+  const gridClassName = `archive-grid${visibleItems.length === 1 ? ' archive-grid--single' : ''}`;
 
   return (
     <div className="archive-grid-wrap">
-      <div className="archive-filter" role="tablist" aria-label="Project cohort filter">
-        {cohorts.map((cohort) => (
-          <button
-            key={cohort}
-            type="button"
-            className={`archive-filter__button ${
-              activeCohort === cohort ? 'is-active' : ''
-            }`.trim()}
-            onClick={() => onChangeCohort(cohort)}
-          >
-            {cohort}
-          </button>
-        ))}
+      <div className="archive-filter" aria-label="Project cohort filter">
+        {hasSingleCohort ? (
+          <p className="archive-filter__single">{activeCohort}</p>
+        ) : (
+          cohorts.map((cohort) => (
+            <button
+              key={cohort}
+              type="button"
+              className={`archive-filter__button ${
+                activeCohort === cohort ? 'is-active' : ''
+              }`.trim()}
+              onClick={() => onChangeCohort(cohort)}
+            >
+              {cohort}
+            </button>
+          ))
+        )}
       </div>
-      <div className="archive-grid">
+      <div className={gridClassName}>
         {visibleItems.map((item) => (
           <button
             key={item.id}

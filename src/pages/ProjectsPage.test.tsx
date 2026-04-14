@@ -13,7 +13,8 @@ describe('ProjectsPage', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('button', { name: '1기' })).toBeInTheDocument();
+    expect(screen.getByText('1기')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '1기' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /orbit notes/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /orbit notes/i }));
