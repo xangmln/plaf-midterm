@@ -23,3 +23,4 @@ class MockIntersectionObserver {
 }
 
 vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+vi.stubGlobal('scrollTo', vi.fn());

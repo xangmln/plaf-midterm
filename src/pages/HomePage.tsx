@@ -1,3 +1,6 @@
+import { Fragment } from 'react';
+import { useOutletContext } from 'react-router-dom';
+import type { AppShellOutletContext } from '../app/AppShell';
 import SectionShell from '../components/common/SectionShell';
 import RevealBlock from '../components/common/RevealBlock';
 import HeroStatement from '../components/home/HeroStatement';
@@ -13,8 +16,11 @@ import {
 import '../styles/home.css';
 
 export default function HomePage() {
+  const outletContext = useOutletContext<AppShellOutletContext | undefined>();
+  const homeIntroKey = outletContext?.homeIntroKey ?? 0;
+
   return (
-    <>
+    <Fragment key={homeIntroKey}>
       <HeroStatement {...heroContent} />
 
       <RevealBlock>
@@ -50,6 +56,6 @@ export default function HomePage() {
           <SponsorLink {...sponsor} />
         </SectionShell>
       </RevealBlock>
-    </>
+    </Fragment>
   );
 }
