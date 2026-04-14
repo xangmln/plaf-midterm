@@ -35,7 +35,12 @@ export default function ArchiveModal({ item, onClose }: ArchiveModalProps) {
         aria-labelledby="archive-modal-title"
         onClick={(event) => event.stopPropagation()}
       >
-        <button type="button" className="archive-modal__close" onClick={onClose}>
+        <button
+          type="button"
+          className="archive-modal__close"
+          onClick={onClose}
+          aria-label="프로젝트 상세 닫기"
+        >
           Close
         </button>
         <img src={item.thumbnail} alt="" className="archive-modal__image" />

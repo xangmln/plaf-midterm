@@ -17,6 +17,18 @@ body {
   font-family: 'Pretendard', sans-serif;
 }
 
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  z-index: 120;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -69,6 +81,14 @@ img {
   gap: 1.25rem;
 }
 
+.site-nav__link {
+  color: var(--color-muted);
+}
+
+.site-nav__link[aria-current='page'] {
+  color: var(--color-lime);
+}
+
 .site-footer {
   position: fixed;
   left: 0;
@@ -118,6 +138,14 @@ img {
   margin: 1rem 0 0;
   color: var(--color-muted);
   line-height: 1.7;
+}
+
+.archive-tile:focus-visible,
+.archive-filter__button:focus-visible,
+.recruit-contact:focus-visible,
+.site-nav__link:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
 }
 
 .route-placeholder {

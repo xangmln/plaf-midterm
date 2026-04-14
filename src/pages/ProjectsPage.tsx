@@ -7,7 +7,7 @@ import type { ArchiveItem } from '../types/content';
 import '../styles/archive.css';
 
 export default function ProjectsPage() {
-  const [activeCohort, setActiveCohort] = useState(projectCohorts[0]);
+  const [activeCohort, setActiveCohort] = useState<string>(projectCohorts[0]);
   const [selectedItem, setSelectedItem] = useState<ArchiveItem | null>(null);
 
   const title = useMemo(

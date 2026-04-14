@@ -21,4 +21,20 @@ describe('ProjectsPage', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByText(/plaf 1기 팀 프로젝트/i)).toBeInTheDocument();
   });
+
+  it('closes the archive modal with Escape', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <MemoryRouter>
+        <ProjectsPage />
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /orbit notes/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });
