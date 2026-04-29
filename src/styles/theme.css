@@ -1,15 +1,21 @@
 :root {
-  --color-bg: #000000;
-  --color-text: #f7f8fb;
-  --color-muted: rgba(247, 248, 251, 0.68);
-  --color-line: rgba(247, 248, 251, 0.12);
+  --color-bg: #05020a;
+  --color-text: #f4f1f8;
+  --color-muted: rgba(244, 241, 248, 0.72);
+  --color-line: rgba(244, 241, 248, 0.1);
   --color-violet: #9929ea;
   --color-pink: #ff5fcf;
   --color-lime: #faeb92;
   --space-gutter: clamp(1.25rem, 3vw, 3rem);
+  --space-tight: clamp(0.75rem, 1vw, 1rem);
+  --space-card: clamp(1.25rem, 2vw, 1.75rem);
+  --space-block: clamp(2.5rem, 5vw, 4.5rem);
+  --space-section: clamp(5.5rem, 9vw, 8.5rem);
   --header-height: 5.25rem;
   --footer-height: 4rem;
-  --content-width: min(1200px, calc(100vw - (var(--space-gutter) * 2)));
+  --content-width: min(1160px, calc(100vw - (var(--space-gutter) * 2)));
   --transition-fast: 180ms ease;
   --transition-slow: 360ms ease;
+  --ease-out-soft: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 }

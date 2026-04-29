@@ -4,9 +4,21 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 import AppShell from './AppShell';
 
+function setScrollY(value: number) {
+  Object.defineProperty(window, 'scrollY', {
+    value,
+    writable: true,
+    configurable: true,
+  });
+}
+
 describe('AppShell', () => {
   afterEach(() => {
     vi.useRealTimers();
+  });
+
+  beforeEach(() => {
+    setScrollY(0);
   });
 
   it('keeps the header and footer visible around route content', () => {
@@ -77,6 +89,32 @@ describe('AppShell', () => {
     act(() => {
       vi.advanceTimersByTime(2800);
     });
+
+    expect(header).not.toHaveClass('site-header--hidden');
+  });
+
+  it('hides the header while scrolling down and reveals it when scrolling up', () => {
+    render(
+      <MemoryRouter initialEntries={['/recruit']}>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route path="/recruit" element={<section>recruit page</section>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const header = screen.getByRole('banner');
+
+    expect(header).not.toHaveClass('site-header--hidden');
+
+    setScrollY(220);
+    fireEvent.scroll(window);
+
+    expect(header).toHaveClass('site-header--hidden');
+
+    setScrollY(120);
+    fireEvent.scroll(window);
 
     expect(header).not.toHaveClass('site-header--hidden');
   });

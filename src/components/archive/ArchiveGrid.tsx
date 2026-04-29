@@ -3,29 +3,29 @@ import type { ArchiveItem } from '../../types/content';
 type ArchiveGridProps = {
   items: ArchiveItem[];
   activeCohort: string;
+  currentPage: number;
+  totalPages: number;
   onSelect: (item: ArchiveItem) => void;
   onChangeCohort: (cohort: string) => void;
+  onChangePage: (page: number) => void;
   cohorts: readonly string[];
 };
 
 export default function ArchiveGrid({
   items,
   activeCohort,
+  currentPage,
+  totalPages,
   onSelect,
   onChangeCohort,
+  onChangePage,
   cohorts,
 }: ArchiveGridProps) {
-  const visibleItems = items.filter((item) => item.cohort === activeCohort);
-  const hasSingleCohort = cohorts.length === 1;
-  const gridClassName = `archive-grid${visibleItems.length === 1 ? ' archive-grid--single' : ''}`;
-
   return (
     <div className="archive-grid-wrap">
-      <div className="archive-filter" aria-label="Project cohort filter">
-        {hasSingleCohort ? (
-          <p className="archive-filter__single">{activeCohort}</p>
-        ) : (
-          cohorts.map((cohort) => (
+      <div className="archive-toolbar">
+        <div className="archive-filter" aria-label="Project cohort filter">
+          {cohorts.map((cohort) => (
             <button
               key={cohort}
               type="button"
@@ -36,11 +36,11 @@ export default function ArchiveGrid({
             >
               {cohort}
             </button>
-          ))
-        )}
+          ))}
+        </div>
       </div>
-      <div className={gridClassName}>
-        {visibleItems.map((item) => (
+      <div className="archive-grid">
+        {items.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -49,11 +49,34 @@ export default function ArchiveGrid({
             aria-label={item.title}
           >
             <img src={item.thumbnail} alt="" className="archive-tile__image" />
-            <h3 className="archive-tile__title">{item.title}</h3>
-            <p className="archive-tile__summary">{item.summary}</p>
+            <div className="archive-tile__copy">
+              <h3 className="archive-tile__title">{item.title}</h3>
+              <p className="archive-tile__summary">{item.summary}</p>
+            </div>
           </button>
         ))}
       </div>
+      {totalPages > 1 ? (
+        <nav className="archive-pagination" aria-label="Project pagination">
+          {Array.from({ length: totalPages }, (_, index) => {
+            const page = index + 1;
+            return (
+              <button
+                key={page}
+                type="button"
+                className={`archive-pagination__button ${
+                  currentPage === page ? 'is-active' : ''
+                }`.trim()}
+                aria-label={`페이지 ${page}`}
+                aria-current={currentPage === page ? 'page' : undefined}
+                onClick={() => onChangePage(page)}
+              >
+                {String(page).padStart(2, '0')}
+              </button>
+            );
+          })}
+        </nav>
+      ) : null}
     </div>
   );
 }

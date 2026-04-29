@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
 
-export default function RevealBlock({ children }: PropsWithChildren) {
+type RevealBlockProps = PropsWithChildren<{
+  className?: string;
+  direction?: 'up' | 'left' | 'right';
+}>;
+
+export default function RevealBlock({
+  children,
+  className,
+  direction = 'up',
+}: RevealBlockProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -23,7 +32,11 @@ export default function RevealBlock({ children }: PropsWithChildren) {
   }, []);
 
   return (
-    <div ref={ref} className={`reveal-block ${isVisible ? 'is-visible' : ''}`.trim()}>
+    <div
+      ref={ref}
+      className={`reveal-block ${className ?? ''} ${isVisible ? 'is-visible' : ''}`.trim()}
+      data-reveal-direction={direction}
+    >
       {children}
     </div>
   );
